@@ -258,6 +258,48 @@ const Review = (function buildReview(){
     if(it.id==="2026-05-02:17"&&written(it))return `<details class="quiz"><summary>확인 문제 · 반장이 작업 전에 팀원의 안전모 턱끈을 확인한다면?</summary><p>관리감독자의 현장 점검·착용 지도예요. 안전모를 구입하면서 적격품인지 확인하는 업무를 총괄하면 안전보건관리책임자예요.</p></details><div class="ref">같은 제15조여도 법과 시행령은 달라요.<br>${link("법 제15조 · 책임자","산업안전보건법/제15조")}${link("법 제16조 · 관리감독자","산업안전보건법/제16조")}${link("시행령 제15조 · 구체적 업무","산업안전보건법시행령/제15조")}</div>`;
     return "";
   }
+  // Only show a registered example while both question signatures still match.
+  const relatedExamples={"2026-05-02:29":[3890102894,["2026-03-01:32",3328428855,"그림을 빼고 ‘설계·가동 전 구상 단계’라고 물었어요.","예비위험분석(PHA)"],["2025-03-01:37",4233978935,"PHA·FHA·SHA·OHA 중 언제 가장 먼저 적용할까요?","가장 먼저 하는 분석은 PHA예요."],["2024-05-02:31",3949585191,"같은 수명주기 그림에서 ‘서브시스템 분석’으로 단서를 바꿨어요.","결함위험분석(FHA)"],["2017-03-05:32",3111000516,"저장·이동·운용 중 수행하는 활동에 초점을 맞추면 어떤 분석일까요?","보기에서는 운용위험분석(OHA)이에요. 정비 등 지원 업무까지 포함하는 O&SHA와 비교하세요."]],
+    "2026-03-01:32":[3328428855,["2026-05-02:29",3890102894,"‘구상 단계’를 글 대신 사이클 화살표로 보여 준 문제예요.","시스템 구상에서 시작하는 ①이 PHA예요."],["2024-05-02:31",3949585191,"분석 대상이 서브시스템의 결함이라면?","FHA를 골라요."]],
+    "2026-03-01:21":[1444814916,["2026-05-02:25",1878947501]],
+    "2026-03-01:22":[1490055665,["2023-08-03:23",2649306904]],
+    "2026-03-01:23":[2310321956,["2020-09-26:36",1282161058]],
+    "2026-03-01:24":[573370514,["2025-03-01:34",1832658255]],
+    "2026-03-01:25":[3110946242,["2017-03-05:27",4218853540]],
+    "2026-03-01:26":[1497431753,["2011-03-20:29",2104052479]],
+    "2026-03-01:27":[2123205438,["2023-05-02:39",3442382699]],
+    "2026-03-01:28":[446962634,["2020-08-22:37",1540580226]],
+    "2026-03-01:29":[3173178484,["2020-09-26:21",3093455559]],
+    "2026-03-01:30":[1602573204,["2025-05-02:35",1458938368]],
+    "2026-03-01:31":[2591802993,["2026-05-02:20",3430067967]],
+    "2026-03-01:33":[2730289019,["2022-04-24:56",2854705234]],
+    "2026-03-01:34":[3822690660,["2018-08-19:27",2270915846]],
+    "2026-03-01:35":[1399567707,["2019-08-04:38",947912599]],
+    "2026-03-01:36":[351352396,["2026-05-02:40",1777399470]],
+    "2026-03-01:37":[3655114651,["2024-03-01:24",2641274024]],
+    "2026-03-01:38":[1296187542,["2025-03-01:21",3596570513]],
+    "2026-03-01:39":[3764015019,["2026-05-02:33",2839409638]],
+    "2026-03-01:40":[3270532374,["2025-05-02:21",178177179]]};
+  function otherExams(it){
+    const group=relatedExamples[it.id];
+    if(!group || group[0]!==sign(it))return "";
+    const rows=group.slice(1).map(([id,stamp,prompt,answer])=>{
+      const item=Q[id];
+      if(!item || item.rid===it.rid || sign(item)!==stamp)return "";
+      const label=escHtml(item.rlabel+" "+item.n+"번");
+      return `<div class="choice"><div class="ref" style="margin-top:0"><a href="?review=${encodeURIComponent(item.rid)}:${item.n}" target="_blank" rel="noopener noreferrer">${label} · 원문 보기 ↗</a></div>${escHtml(prompt||tidy(item.q))}<details><summary>이 문제에서 고를 보기</summary><p>${escHtml(answer||MARK[item.a]+" "+tidy(item.o[item.a-1]))}</p></details></div>`;
+    }).join("");
+    return rows?'<h4>다른 회차에서는 이렇게 나왔어요</h4>'+rows:"";
+  }
+  function hazardStudy(it){
+    if(!["2026-05-02:29","2026-03-01:32","2025-03-01:37","2024-05-02:31","2024-05-02:27","2023-03-01:34"].includes(it.id))return "";
+    return `<h4>자동문으로 구별하는 위험분석 네 가지</h4>
+    <p><b>PHA · 예비위험분석</b><br><small>Preliminary Hazard Analysis</small><br>“자동문을 만들면 어디서 사람이 다칠까?” 구상 단계에서 끼임과 충돌을 먼저 찾고, 어떤 위험이 더 큰지 가려요. 이때부터 끼임 방지를 설계 조건에 넣을 수 있어요.</p>
+    <p><b>FHA · 결함위험분석</b><br><small>Fault Hazard Analysis</small><br>“사람을 감지하는 센서가 고장 나면?” 센서처럼 전체 장치의 일부분을 서브시스템이라고 해요. 그 부분의 결함이 사람이 있는데도 문이 닫히는 사고로 어떻게 이어질지 따져요.</p>
+    <p><b>SHA · 시스템위험분석</b><br><small>System Hazard Analysis</small><br>“센서와 제어기는 각각 정상인데 둘을 연결하니 문이 닫힌다면?” 센서가 신호를 보내는 시간보다 제어기가 읽는 간격이 길면 신호를 놓칠 수 있어요. 이렇게 장치 사이의 연결까지 포함해 전체를 살펴봐요.</p>
+    <p><b>O&amp;SHA · 운용 및 지원 위험분석</b><br><small>Operating and Support Hazard Analysis</small><br>“정비사가 문을 점검할 때 누군가 작동시키면?” 운전·청소·정비처럼 사람이 하는 작업과 절차에서 생기는 위험을 찾아요. 운용위험분석(OHA)보다 지원 작업까지 명시한 이름이에요.</p>
+    <p><b>그림 읽는 요령</b> 구상과 최초는 PHA, 하위 장치의 결함은 FHA, 장치 간 상호작용은 SHA, 작업 절차는 O&amp;SHA로 구분해요. 분석 시기는 겹칠 수 있어요. 이 그림의 ②~④에 나머지 기법이 하나씩 대응한다고 외울 필요는 없어요.</p>`;
+  }
   function html(id,mine){
     const it=Q[id];
     if(!it||!isTarget())return "";
@@ -279,7 +321,7 @@ const Review = (function buildReview(){
     const diagram=u?.ask&&typeof Basics!=="undefined"&&Basics.printFig?Basics.printFig(u):"";
     const lessonDetails=u?.example?`<p><b>예시</b> ${escHtml(u.example)}</p>`:u?.points?.length?`<p>${u.points.slice(0,3).join("<br>")}</p>`:"";
     const check=u?.ask?`<details class="quiz"><summary>스스로 확인하기 · ${escHtml(u.ask)}</summary><p><b>${escHtml(u.yes)}</b> ${escHtml(u.why)}</p></details>`:"";
-    return `<section class="reasonNote" aria-label="개념 다시 보기"><div class="eyebrow">개념 다시 보기 · ${it.rlabel} ${it.n}번 · 정답 ${MARK[it.a]}</div><h3>${escHtml(title)}</h3>${summary?`<p>${escHtml(summary)}</p>`:""}${diagram}${lessonDetails}${clue}<div class="think"><strong>${wrong?`내 선택 ${MARK[mine]} · 왜 틀렸을까요?`:neg?"예외를 찾는 문제예요":"풀이 기준"}</strong>${escHtml(note)}${wrong&&neg?`<br><b>주의</b> ${help}`:""}</div><h4>보기별 해설</h4>${cards}${row?checkAgain(it):""}${refs(it)}${check}${row?"":'<span class="ref">기출 기본 해설을 바탕으로 정리한 비교입니다. 보기별 세부 근거가 부족한 경우 정답의 근거를 함께 표시해요.</span>'}</section>`;
+    return `<section class="reasonNote" aria-label="개념 다시 보기"><div class="eyebrow">개념 다시 보기 · ${it.rlabel} ${it.n}번 · 정답 ${MARK[it.a]}</div><h3>${escHtml(title)}</h3>${summary?`<p>${escHtml(summary)}</p>`:""}${hazardStudy(it)}${otherExams(it)}${diagram}${lessonDetails}${clue}<div class="think"><strong>${wrong?`내 선택 ${MARK[mine]} · 왜 틀렸을까요?`:neg?"예외를 찾는 문제예요":"풀이 기준"}</strong>${escHtml(note)}${wrong&&neg?`<br><b>주의</b> ${help}`:""}</div><h4>보기별 해설</h4>${cards}${row?checkAgain(it):""}${refs(it)}${check}${row?"":'<span class="ref">기출 기본 해설을 바탕으로 정리한 비교입니다. 보기별 세부 근거가 부족한 경우 정답의 근거를 함께 표시해요.</span>'}</section>`;
   }
   function sample(){
     const m=/^\?review=([a-z0-9-]+):(\d+)$/.exec(location.search);
