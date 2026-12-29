@@ -202,6 +202,14 @@ const Review = (function buildReview(){
   "파단선": "길거나 큰 형상을 중간에서 생략했음을 표시해요."
 };
   const quickChecks={
+    "2025-08-03:73": ["같은 용접기를 정격인 300 A로 쓰면 사용률은 얼마일까요?","30%예요. 전류비가 1이라 제곱해도 1이고 정격 사용률이 그대로 남아요."],
+    "2025-08-03:74": ["새 제전기를 달았는데 필름 가장자리만 전하가 남아요. 먼저 비교할 것은요?","설치 각도와 가장자리의 대전분포예요. 같은 출력이어도 이온이 도달하는 범위가 다를 수 있어요."],
+    "2025-08-03:75": ["물에 강하다는 IP 표시만 보이면 Ex d 성능도 확인된 걸까요?","아니요. 물의 침입과 내부 폭발의 외부 전파는 시험하는 위험 자체가 달라요."],
+    "2025-08-03:76": ["정전용량을 그대로 두고 전하량을 3배로 늘리면 에너지는요?","9배예요. Q가 제곱으로 들어가요. 반대로 Q를 고정하고 C만 2배로 하면 에너지는 절반이에요."],
+    "2025-08-03:77": ["전선이 바닥에 떨어져 있고 피해자가 움직이지 않으면 바로 다가가도 될까요?","아니요. 주변 바닥에도 전위차가 생길 수 있어요. 거리를 유지하고 다른 사람의 접근도 막으며 119에 신고하세요."],
+    "2025-08-03:78": ["분자식 아래의 3은 산소 분자 세 개를 뜻할까요?","아니요. O₃은 산소 원자 세 개로 된 분자 하나예요. 산소 분자 세 개는 3O₂로 써요."],
+    "2025-08-03:79": ["차단한 선에 전압이 남아 있는지 알아볼 도구는 무엇인가요?","검전기예요. 전선을 연결하는 공구로는 무전압 상태를 확인할 수 없어요."],
+    "2025-08-03:80": ["파고치 120 kV의 파형에서 상승 중 60 kV가 보이면 그 지점이 파미의 기준일까요?","아니요. 정점을 지난 뒤 내려오면서 60 kV가 되는 지점을 찾아야 해요."],
     "2026-05-02:29":["센서 자체의 고장, 두 장치의 신호 불일치, 점검 중 오작동은 각각 무엇으로 볼까요?","센서에 생긴 결함은 FHA, 정상 부품을 연결했을 때의 문제는 SHA, 사람이 점검하는 절차의 위험은 O&SHA예요. 이보다 앞서 자동문을 구상하며 큰 위험부터 찾으면 PHA예요."],"2026-03-01:32":["도면도 부품 목록도 없어요. 어디서 시작할까요?","사용할 사람과 장소를 떠올려 끼임·충돌 같은 큰 위험을 찾는 예비위험분석(PHA)부터 시작해요."],"2026-03-01:44":["알루미늄 표면에 열린 미세한 균열이라면 자분탐상이 적합할까요?","강자성체가 아니므로 자분탐상이 맞지 않아요. 표면에 열린 결함이라면 침투탐상을 검토할 수 있어요."],"2026-03-01:50":["지게차 운전자 머리 위를 보호하는 구조는?","헤드가드예요. 포크 위 짐이 운전자 쪽으로 넘어오는 것을 막는 구조는 백레스트예요."],"2026-03-01:62":["접촉 경로의 총저항이 절반이 되면 계산 전류는?","같은 전압에서 전류는 저항에 반비례해 두 배예요. 90÷15.5≈5.81 mA예요."],"2026-03-01:79":["1,200 V는 저압인가요, 고압인가요?","직류라면 1,500 V 이하라 저압이고 교류라면 1,000 V 초과 7,000 V 이하라 고압이에요."],"2026-03-01:86":["큰 관을 지름이 더 작은 관에 이어야 한다면?","지름을 바꾸는 리듀서예요. 방향을 꺾으면 엘보, 가지를 내면 티예요."],"2026-03-01:98":["같은 40% 농도인 질산과 인산 중 이 표의 부식성 산류는?","질산은 20% 이상이라 포함되고 인산은 60% 미만이라 이 농도 기준에는 해당하지 않아요."],"2026-03-01:100":["밸브 앞에 파열판이 있고 평가 우수 조건이 따로 없다면?","전단에 파열판을 설치한 경우는 3년마다 1회 이상이에요."],"2026-03-01:102":["수위 차로 모래가 들썩이는 경우와 연약 점토가 밀려 올라오는 경우를 구별해 보세요.","상향 침투수가 모래의 지지력을 떨어뜨리면 보일링, 바깥 흙의 무게로 연약한 바닥이 밀려 올라오면 히빙이에요."],"2026-03-01:112":["같은 강선인데 안전계수가 5로 커지면 허용응력은?","2,000÷5=400 kgf/cm²로 작아져요. 같은 재료에 안전 여유를 더 크게 두었기 때문이에요."],"2026-03-01:117":["공정률이 69%에서 70%가 되면 최소 사용률은?","50%에서 70%로 바뀌어요. 70% 미만 구간이 끝나고 70% 이상 구간에 들어갔어요."],
     "2026-03-01:1": ["연근로시간이 150만 시간이고 도수율이 10이면?","100만 시간의 1.5배이므로 10×1.5=15건이에요."],
     "2026-03-01:3": ["용접 흄을 빨아들이는 국소배기장치 점검은 누구의 업무일까요?","보건관리자 업무에 명시돼요. 공기 중 유해인자에 대한 노출을 줄이는 설비예요."],
@@ -239,6 +247,32 @@ const Review = (function buildReview(){
     "2026-05-02:119": ["기본안전보건대장을 받아 설계안전보건대장을 작성할 사람은?","설계자예요. 발주자는 기본대장을 제공하고, 작성된 설계대장을 확인해 다음 단계로 넘겨요."],
     "2026-05-02:120": ["총공사금액이 3천만 원이라면 이 고시의 금액 기준에 들어갈까요?","2천만 원 이상이므로 들어가요. 4천만 원이라는 오답을 적용하면 이 사례를 놓쳐요."]
   };
+  // Short explanations and references are display-only, keyed to the original question.
+  const studyNotes={
+    "2025-08-03:73":[1512745265,"허용 사용률 = 정격 사용률 × (정격 2차 전류 ÷ 실제 사용 전류)² = 30% × (300 A ÷ 200 A)² = 67.5%예요.",[["용접기 사용률 계산 예","https://app.aws.org/mwf/attachments/49/88949/CalculationofDutyCycleotherthanratedoutputs.pdf#page=1"]]],
+    "2025-08-03:74":[381117542,"",[["제전효과 기출 비교","https://gichulkok.com/saneop-anjeon-gisa/2010-2/75"]]],
+    "2025-08-03:75":[2477891930,"",[["Ex d 구조와 원리","https://www.hazardex.com/protection/ex-d"]]],
+    "2025-08-03:77":[2087596818,"①이 틀린 방법이에요. 감전 중인 사람에게 손을 대지 말고 안전한 곳에서 119에 신고하세요. 고압선에는 접근하지 마세요.",[["Mayo Clinic · 감전 응급조치","https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695"]]],
+    "2025-08-03:78":[72534044,"",[["미국 EPA · 코로나 방전과 오존","https://www.epa.gov/sites/default/files/2019-08/documents/sanitary_survey_learners_guide_508_8.27.19.pdf#page=171"]]],
+    "2025-08-03:79":[2534172310,"",[["안전보건규칙 제319조","https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030668601"]]],
+    "2025-08-03:80":[2403711127,"",[["충격파형의 기준 시간","https://www.mv.helsinki.fi/home/tpaulin/Text/hveng.pdf?9WXOc=jpTb74THS#page=64"]]]
+  };
+  function studyNote(it){
+    const note=studyNotes[it.id];
+    return note&&isTarget()&&note[0]===sign(it)&&written(it)?note:null;
+  }
+  function basic(it){
+    const brief=studyNote(it)?.[1];
+    return brief?escHtml(brief):it.ex;
+  }
+  function reading(it){
+    const links=studyNote(it)?.[2];
+    if(!links?.length)return "";
+    return '<div class="ref">'+links.map(([label,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+escHtml(url)+'">'+escHtml(label)+' ↗</a>').join(" ")+'</div>';
+  }
+  function summaryHtml(summary){
+    return summary.split("\n").filter(Boolean).map((line,i)=>i?'<p class="basis"><b>기억할 점</b> '+escHtml(line)+'</p>':"<p>"+escHtml(line)+"</p>").join("");
+  }
   function checkAgain(it){
     const pair=quickChecks[it.id];
     if(!pair)return "";
@@ -265,7 +299,16 @@ const Review = (function buildReview(){
     return "";
   }
   // Only show a registered example while both question signatures still match.
-  const relatedExamples={"2026-05-02:29":[3890102894,["2026-03-01:32",3328428855,"그림을 빼고 ‘설계·가동 전 구상 단계’라고 물었어요.","예비위험분석(PHA)"],["2025-03-01:37",4233978935,"PHA·FHA·SHA·OHA 중 언제 가장 먼저 적용할까요?","가장 먼저 하는 분석은 PHA예요."],["2024-05-02:31",3949585191,"같은 수명주기 그림에서 ‘서브시스템 분석’으로 단서를 바꿨어요.","결함위험분석(FHA)"],["2017-03-05:32",3111000516,"저장·이동·운용 중 수행하는 활동에 초점을 맞추면 어떤 분석일까요?","보기에서는 운용위험분석(OHA)이에요. 정비 등 지원 업무까지 포함하는 O&SHA와 비교하세요."]],
+  const relatedExamples={
+    "2025-08-03:73":[1512745265,["2022-03-05:66",2619211525,"정격 10%, 500 A를 250 A로 바꿨어요. 전류가 절반이면 시간은 몇 배일까요?","② 전류비가 2여서 허용 시간은 네 배예요. 10% × 2² = 40%예요."]],
+    "2025-08-03:74":[381117542,["2026-03-01:75",698161002,"직접 요인 대신 설치 시 제전효율의 기출 기준을 물어요. 설치 위치를 고르는 문제와 어떻게 다를까요?","② 해당 문항의 채점값은 90% 이상이에요. 이 문항에서 본 위치·이온량·대전 상태는 그 결과를 좌우하는 요인이에요."]],
+    "2025-08-03:75":[2477891930,["2025-03-01:68",385392895,"‘기본적 성능’이 ‘필요충분조건’으로 바뀌었어요. 표면온도 제한도 제외할까요?","② 뜨거운 표면도 점화원이 되므로 제한해야 해요. 그 회차에서도 습기 침투 방지가 예외예요."]],
+    "2025-08-03:76":[1157105041,["2024-05-02:67",981182742,"정전용량 100 pF와 에너지 1.15 mJ를 주고 전압을 물으면 어떤 식이 편할까요?","② W = CV²/2를 바꿔 V = √(2W/C)예요. √(2 × 0.00115 ÷ 10⁻¹⁰) ≈ 4,796 V이므로 기출 근삿값은 4,800 V예요. 실제 허용 기준으로 사용하지 마세요."]],
+    "2025-08-03:77":[2087596818,["2019-03-03:71",1185421243,"보기 순서가 바뀌었어요. ‘몸이나 손을 잡는다’가 몇 번으로 옮겨 갔나요?","③ ③으로 옮겨 갔어요. 번호가 달라도 전기 접촉 중인 사람을 잡아 구조자에게 전류가 흐를 수 있다는 점이 결정적이에요."]],
+    "2025-08-03:78":[72534044,["2019-04-27:64",3772726786,"코로나 방전으로 생긴 이온을 대전체에 보내면 무엇을 할 수 있을까요? 약 7,000 V를 외부에서 걸었다는 단서도 있어요.","① 외부에서 고전압을 가한 전압인가식 제전기예요. 같은 방전에서 오존을 묻는지, 전하를 중화하는 장치의 방식을 묻는지 구별해요."]],
+    "2025-08-03:79":[2534172310,["2020-06-06:63",2384044094,"‘전기 안전장구 전체’에서 ‘활선작업에 쓸 안전장구’로 범위를 좁혔어요. 검전기와 승주용 가제 중 어느 쪽을 제외할까요?","④ 기출 답은 승주용 가제예요. 전주를 오르는 용도와 전압을 검출하는 용도를 분리해요."]],
+    "2025-08-03:80":[2403711127,["2026-03-01:72",157058704,"표시법을 직접 쓰는 대신 1.2 × 50 μs에서 두 숫자의 명칭을 물어요.","① 1.2는 파두장, 50은 파미장이에요. 두 값 모두 시간이며 50 μs와 50%의 단위도 구별하세요."]],
+    "2026-05-02:29":[3890102894,["2026-03-01:32",3328428855,"그림을 빼고 ‘설계·가동 전 구상 단계’라고 물었어요.","예비위험분석(PHA)"],["2025-03-01:37",4233978935,"PHA·FHA·SHA·OHA 중 언제 가장 먼저 적용할까요?","가장 먼저 하는 분석은 PHA예요."],["2024-05-02:31",3949585191,"같은 수명주기 그림에서 ‘서브시스템 분석’으로 단서를 바꿨어요.","결함위험분석(FHA)"],["2017-03-05:32",3111000516,"저장·이동·운용 중 수행하는 활동에 초점을 맞추면 어떤 분석일까요?","보기에서는 운용위험분석(OHA)이에요. 정비 등 지원 업무까지 포함하는 O&SHA와 비교하세요."]],
     "2026-03-01:32":[3328428855,["2026-05-02:29",3890102894,"‘구상 단계’를 글 대신 사이클 화살표로 보여 준 문제예요.","시스템 구상에서 시작하는 ①이 PHA예요."],["2024-05-02:31",3949585191,"분석 대상이 서브시스템의 결함이라면?","FHA를 골라요."]],
     "2026-03-01:21":[1444814916,["2026-05-02:25",1878947501]],
     "2026-03-01:22":[1490055665,["2023-08-03:23",2649306904]],
@@ -401,7 +444,7 @@ const Review = (function buildReview(){
     const diagram=u?.ask&&typeof Basics!=="undefined"&&Basics.printFig?Basics.printFig(u):"";
     const lessonDetails=u?.example?`<p><b>예시</b> ${escHtml(u.example)}</p>`:u?.points?.length?`<p>${u.points.slice(0,3).join("<br>")}</p>`:"";
     const check=u?.ask?`<details class="quiz"><summary>스스로 확인하기 · ${escHtml(u.ask)}</summary><p><b>${escHtml(u.yes)}</b> ${escHtml(u.why)}</p></details>`:"";
-    return `<section class="reasonNote" aria-label="개념 다시 보기"><div class="eyebrow">개념 다시 보기 · ${it.rlabel} ${it.n}번 · 정답 ${MARK[it.a]}</div><h3>${escHtml(title)}</h3>${summary?`<p>${escHtml(summary)}</p>`:""}${hazardStudy(it)}${diagram}${lessonDetails}${clue}<div class="think"><strong>${wrong?`내 선택 ${MARK[mine]} · 왜 틀렸을까요?`:neg?"예외를 찾는 문제예요":"풀이 기준"}</strong>${escHtml(note)}${wrong&&neg?`<br><b>주의</b> ${help}`:""}</div><h4>보기별 해설</h4>${cards}${otherExams(it)}${row?checkAgain(it):""}${refs(it)}${check}${row?"":'<span class="ref">기출 기본 해설을 바탕으로 정리한 비교입니다. 보기별 세부 근거가 부족한 경우 정답의 근거를 함께 표시해요.</span>'}</section>`;
+    return `<section class="reasonNote" aria-label="개념 다시 보기"><div class="eyebrow">개념 다시 보기 · ${it.rlabel} ${it.n}번 · 정답 ${MARK[it.a]}</div><h3>${escHtml(title)}</h3>${summaryHtml(summary)}${hazardStudy(it)}${diagram}${lessonDetails}${clue}<div class="think"><strong>${wrong?`내 선택 ${MARK[mine]} · 왜 틀렸을까요?`:neg?"예외를 찾는 문제예요":"풀이 기준"}</strong>${escHtml(note)}${wrong&&neg?`<br><b>주의</b> ${help}`:""}</div><h4>보기별 해설</h4>${cards}${otherExams(it)}${row?checkAgain(it):""}${refs(it)}${reading(it)}${check}${row?"":'<span class="ref">기출 기본 해설을 바탕으로 정리한 비교입니다. 보기별 세부 근거가 부족한 경우 정답의 근거를 함께 표시해요.</span>'}</section>`;
   }
   // Preserve the bank and grading signatures. Only repair known display errors in the review.
   function reviewText(id,source){
@@ -417,10 +460,10 @@ const Review = (function buildReview(){
     if(!it)return;
     const box=document.createElement("dialog");
     box.id="reviewSample";
-    box.innerHTML=`<div class="sampleTop"><b>해설 미리보기 · ${it.rlabel} ${it.n}번</b><button type="button" class="btn quiet">닫기</button></div><div class="questionPair"><div class="sampleQuestion"><h2>${it.q}</h2>${it.fig||""}${it.o.map((o,i)=>`<p>${MARK[i+1]} ${reviewText(id,o)}</p>`).join("")}<div class="verdict ok"><b>정답 ${MARK[it.a]}</b><p>${reviewText(id,it.ex)}</p></div></div>${html(id,0)}</div>`;
+    box.innerHTML=`<div class="sampleTop"><b>해설 미리보기 · ${it.rlabel} ${it.n}번</b><button type="button" class="btn quiet">닫기</button></div><div class="questionPair"><div class="sampleQuestion"><h2>${it.q}</h2>${it.fig||""}${it.o.map((o,i)=>`<p>${MARK[i+1]} ${reviewText(id,o)}</p>`).join("")}<div class="verdict ok"><b>정답 ${MARK[it.a]}</b><p>${reviewText(id,basic(it))}</p></div></div>${html(id,0)}</div>`;
     box.querySelector("button").onclick=()=>box.close();
     box.addEventListener("close",()=>{box.remove();history.replaceState(null,"",location.pathname+location.hash)});
     document.body.appendChild(box);box.showModal();
   }
-  return {html,sample,isTarget,sign,written};
+  return {html,sample,isTarget,sign,written,basic};
 })();
