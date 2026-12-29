@@ -5010,7 +5010,7 @@ const Review = (function buildReview(){
     "2015-08-16:120": [3812544554,"",[["산업안전보건기준에 관한 규칙 제14조(낙하물에 의한 위험의 방지)","https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제14조"],["산업안전보건기준에 관한 규칙 제15조(투하설비 등)","https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제15조"]]]
   };
   function studyNote(it){
-    const note=studyNotes[it.id];
+    const note=studyNotes[it.id]||window.CBT_REVIEW_SUPPLEMENT?.[it.id]?.note;
     return note&&isTarget()&&note[0]===sign(it)&&written(it)?note:null;
   }
   function basic(it){
@@ -5026,7 +5026,8 @@ const Review = (function buildReview(){
     return summary.split("\n").filter(Boolean).map((line,i)=>i?'<p class="basis"><b>기억할 점</b> '+escHtml(line)+'</p>':"<p>"+escHtml(line)+"</p>").join("");
   }
   function checkAgain(it){
-    const pair=quickChecks[it.id];
+    const extra=window.CBT_REVIEW_SUPPLEMENT?.[it.id];
+    const pair=quickChecks[it.id]||(extra?.sign===sign(it)?extra.check:null);
     if(!pair)return "";
     return `<details class="quiz"><summary>확인 문제 · ${escHtml(pair[0])}</summary><p>${escHtml(pair[1])}</p></details>`;
   }
@@ -8071,7 +8072,7 @@ const Review = (function buildReview(){
     "2015-08-16:120": [3812544554,["2016-08-21:102",1466181563,"낙하물 방지망·방호선반 설치 준수사항 빈칸 문제에서 높이 간격(A)과 벽면 내민 길이(B)는 각각 몇 m인가요?","A = 10(높이 10m 이내마다), B = 2(벽면 내민 길이 2m 이상)예요. 각도 20~30°와 함께 세트로 외워 두세요."]]
   };
   function otherExams(it){
-    const group=relatedExamples[it.id];
+    const group=relatedExamples[it.id]||window.CBT_REVIEW_SUPPLEMENT?.[it.id]?.related;
     if(!group || group[0]!==sign(it))return "";
     const rows=group.slice(1).map(([id,stamp,prompt,answer])=>{
       const item=Q[id];
