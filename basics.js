@@ -78,18 +78,18 @@ const Basics = (() => {
   }
   function save(){lsSet("cbt-intro-v1-"+key(),progress());}
   const tokens = u => [...new Set(u.keywords.map(norm).filter(w=>w.length>=2 && !/^\d+$/.test(w)))];
+  /* 단원과 기출을 맞춰 보는 일은 필요한 단원만 그때 한다. 한꺼번에 하면 휴대폰에서 첫 화면이 1초 넘게 늦어진다 */
   function index() {
     if(links?.q===Q) return links;
-    links={q:Q,all:new Map(),recent:new Map()};
     const docs = ALL.filter(id=>!Q[id].out).map(id=>{
       const it=Q[id];
       return {id,s:it.s,q:norm(it.q),a:norm(it.o[it.a-1]),o:it.o.map(norm).join("|"),ex:norm(it.ex)};
     });
     const recentSet=new Set(getBulkRounds("5y").flatMap(r=>r.qids));
-    function matches(unit,history){
+    function matches(unit,history,from=docs){
       const ws=tokens(unit), out=[];
       const title=norm(unit.title);
-      for(const d of docs){
+      for(const d of from){
         if(history && !recentSet.has(d.id)) continue;
         let score=0;
         for(const word of ws){
@@ -103,8 +103,24 @@ const Basics = (() => {
       }
       return out.sort((a,b)=>b.score-a.score);
     }
-    for(const u of units())links.all.set(u.id,matches(u,false));
-    for(const u of getConceptPack().items)links.recent.set(u.id,matches(u,true));
+    const byId=new Map(docs.map(d=>[d.id,d]));
+    const later=(list,history)=>{
+      const made=new Map();
+      return {get(id){
+        const u=made.has(id)?null:list.find(x=>x.id===id);
+        if(u)made.set(id,matches(u,history));
+        return made.get(id);
+      }};
+    };
+    const scored=new Map();
+    const among=(u,ids)=>{
+      const m=scored.get(u.id)||new Map(), fresh=ids.filter(id=>!m.has(id));
+      scored.set(u.id,m);
+      for(const id of fresh)m.set(id,0);
+      for(const row of matches(u,false,fresh.map(id=>byId.get(id)).filter(Boolean)))m.set(row.id,row.score);
+      return ids.filter(id=>m.get(id)).map(id=>({id,score:m.get(id)})).sort((a,b)=>b.score-a.score);
+    };
+    links={q:Q,all:later(units(),false),recent:later(getConceptPack().items,true),among};
     return links;
   }
   function order(rows){
@@ -134,7 +150,12 @@ const Basics = (() => {
     return `<div class="baseTabs">${btn("start","처음부터 배우기 · "+units().length,mode==="start")}${btn("notes","핵심 요약 · "+pack.items.length,mode==="notes")}</div>`;
   }
   function results(u){return progress().results[u.id]}
-  const wrong=u=>index().all.get(u.id).filter(x=>{const e=hEntry(x.id);return e && !e[2]});
+  let missedNow;
+  const missed=()=>{
+    if(!missedNow){missedNow=ALL.filter(id=>{const e=hEntry(id);return e && !e[2]});Promise.resolve().then(()=>{missedNow=null});}
+    return missedNow;
+  };
+  const wrong=u=>{const ids=missed();return ids.length?index().among(u,ids):[]};
   const weak=u=>results(u)===false || wrong(u).length>0;
   function visible(){
     return units().filter(u=>(filter==="all" || (filter==="weak"?weak(u):filter==="new"?results(u)!==true:filter===String(u.s))) && (!query||u.index.includes(norm(query))));
